@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LAST DYNASTY — Season 1 · Srijon Ghosh</title>
+<meta name="description" content="THE LAST DYNASTY Season 1 — a graphic novel by Srijon Ghosh. Seven Haryana families, a 20-year-old attack, a duplicate truck number 17, and a journalist in Culiacán.">
+<meta property="og:title" content="THE LAST DYNASTY — Season 1">
+<meta property="og:description" content="Written &amp; Designed by Srijon Ghosh. Seven families. One unfinished war.">
+<meta property="og:image" content="assets/cover.svg">
+<link rel="icon" href="assets/cover.svg">
+<style>
+  :root{
+    --bg:#070605; --panel:#12100c; --panel2:#1a1712;
+    --gold:#c9a45c; --gold2:#e8cf96; --ink:#f2ead8; --muted:#b8ab90;
+    --line:rgba(201,164,92,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#2a2113 0%,var(--bg) 55%);color:var(--ink);
+       font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+  /* hero */
+  .hero{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;padding:52px 0 34px}
+  .cover{aspect-ratio:2/3;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+         box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 6px rgba(201,164,92,.06)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .kicker{letter-spacing:.34em;font-size:12px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:.04em;margin:12px 0 6px;
+     background:linear-gradient(180deg,#f6e7c1,#c9a45c 70%,#9a7a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .season{font-size:clamp(17px,3vw,23px);letter-spacing:.42em;color:var(--gold2);text-transform:uppercase}
+  .credit{margin-top:16px;letter-spacing:.22em;font-size:13px;color:var(--ink)}
+  .summary{margin-top:18px;font-size:17px;line-height:1.65;color:var(--muted);max-width:56ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;border:1px solid var(--gold);
+       font-family:inherit;font-size:16px;letter-spacing:.06em;cursor:pointer;text-decoration:none;
+       background:linear-gradient(180deg,#e8cf96,#c9a45c);color:#171207;font-weight:bold;min-height:50px}
+  .btn.ghost{background:transparent;color:var(--gold2)}
+  .btn:active{transform:scale(.98)}
+  /* progress + arcs */
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+        border-radius:14px;padding:22px;margin:14px 0}
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .progress-head b{font-size:22px;color:var(--gold2)}
+  .progress-head span{color:var(--muted);font-size:14px;letter-spacing:.08em}
+  .bar{height:10px;border-radius:99px;background:#000;border:1px solid var(--line);overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#9a7a3c,#e8cf96);border-radius:99px;transition:width .6s}
+  .arcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  .arc{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .arc small{letter-spacing:.26em;color:var(--gold);font-size:11px;text-transform:uppercase}
+  .arc h3{font-size:20px;margin:8px 0 4px;color:var(--ink)}
+  .arc p{color:var(--muted);font-size:14px}
+  /* library */
+  h2{font-size:28px;letter-spacing:.05em;margin:38px 0 6px;color:var(--gold2)}
+  .sub{color:var(--muted);margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .slot{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+        padding:0;font-family:inherit;color:inherit}
+  button.slot{cursor:pointer}
+  button.slot:active{transform:scale(.98)}
+  .thumb{aspect-ratio:2/3;background:#000;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .soon{aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+        background:radial-gradient(300px 200px at 50% 30%,#211a10,#0b0906);color:var(--muted)}
+  .soon b{font-size:34px;color:rgba(201,164,92,.55)}
+  .soon span{font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  .meta{padding:11px 12px 13px}
+  .meta small{letter-spacing:.22em;color:var(--gold);font-size:11px}
+  .meta div{font-size:15px;line-height:1.35;margin-top:3px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);
+         font-size:14px;line-height:1.7;text-align:center}
+  footer b{color:var(--gold2);letter-spacing:.14em}
+  /* reader */
+  #reader{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column}
+  #reader.open{display:flex}
+  .rbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+        background:rgba(10,8,5,.92);border-bottom:1px solid var(--line)}
+  .rbar .rtitle{font-size:15px;color:var(--gold2);letter-spacing:.04em;text-align:center;flex:1;min-width:0;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbtn{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;
+        padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;min-height:44px;min-width:44px}
+  .rbtn:disabled{opacity:.3}
+  .stage{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;position:relative;
+         -webkit-overflow-scrolling:touch}
+  .pagebox{position:relative;width:min(100vw,calc((100dvh - 130px)*2/3));max-width:760px;margin:auto}
+  .pagebox img{width:100%;aspect-ratio:2/3;object-fit:contain;display:block;background:#000}
+  .tap{position:absolute;top:0;bottom:0;width:28%;background:transparent;border:0;cursor:pointer}
+  .tap.prev{left:0}.tap.next{right:0}
+  .zoomed .pagebox{width:170vw;max-width:none}
+  @media(max-width:700px){
+    .hero{grid-template-columns:1fr;text-align:center;padding-top:34px;gap:24px}
+    .cover{width:min(72vw,300px);margin:0 auto}
+    .summary{margin-left:auto;margin-right:auto}
+    .cta{justify-content:center}
+    .arcs{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="cover"><img src="assets/cover.svg" alt="THE LAST DYNASTY Season 1 cover"></div>
+    <div>
+      <div class="kicker">A Graphic Novel</div>
+      <h1>THE LAST<br>DYNASTY</h1>
+      <div class="season">Season 1</div>
+      <div class="credit">WRITTEN &amp; DESIGNED BY SRIJON GHOSH</div>
+      <p class="summary">Seven Haryana families. A 20-year-old attack that was never
+      just a local rivalry. A duplicate truck numbered 17, an envelope that should
+      never have survived — and a journalist in Culiacán asking the wrong people
+      the right questions.</p>
+      <div class="cta">
+        <button class="btn" id="startBtn">▶ Start Reading — Page 01</button>
+        <button class="btn ghost" id="latestBtn">Latest Page</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="card" aria-label="Season progress">
+    <div class="progress-head"><b id="progressText">5 of 80 pages</b><span>NEW PAGES ARRIVE FIVE AT A TIME, EVERY DAY</span></div>
+    <div class="bar"><i id="progressBar" style="width:6.25%"></i></div>
+  </section>
+
+  <section class="arcs">
+    <div class="arc"><small>Arc I</small><h3>The Envelope</h3><p>Pages 1–32</p></div>
+    <div class="arc"><small>Arc II</small><h3>The Leak</h3><p>Pages 33–56</p></div>
+    <div class="arc"><small>Arc III</small><h3>The Seventh Name</h3><p>Pages 57–80</p></div>
+  </section>
+
+  <h2>Season 1 Library</h2>
+  <p class="sub">Tap a published page to read. The rest are coming soon.</p>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <b>THE LAST DYNASTY — SEASON 1</b><br>
+    Written &amp; Designed by Srijon Ghosh<br>
+    Seven families. One unfinished war.
+  </footer>
+</div>
+
+<div id="reader" role="dialog" aria-label="Comic reader">
+  <div class="rbar">
+    <button class="rbtn" id="backBtn">← Library</button>
+    <div class="rtitle" id="readerTitle"></div>
+    <button class="rbtn" id="zoomBtn">Zoom</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="pagebox">
+      <img id="readerImg" alt="">
+      <button class="tap prev" id="tapPrev" aria-label="Previous page"></button>
+      <button class="tap next" id="tapNext" aria-label="Next page"></button>
+    </div>
+  </div>
+  <div class="rbar">
+    <button class="rbtn" id="prevBtn">← Prev</button>
+    <div class="rtitle" id="readerCount"></div>
+    <button class="rbtn" id="nextBtn">Next →</button>
+  </div>
+</div>
+
+<script src="pages.js"></script>
+<script>
+(function(){
+  var pages = window.PAGES.slice().sort(function(a,b){return a.n-b.n});
+  var total = window.TOTAL_PAGES || 80;
+  var byN = {}; pages.forEach(function(p){byN[p.n]=p});
+  document.getElementById('progressText').textContent = pages.length + ' of ' + total + ' pages';
+  document.getElementById('progressBar').style.width = (pages.length/total*100) + '%';
+  var latest = pages.length ? pages[pages.length-1].n : 0;
+  document.getElementById('latestBtn').textContent = 'Latest — Page ' + String(latest).padStart(2,'0');
+
+  var grid = document.getElementById('grid');
+  for (var n=1;n<=total;n++){
+    var p = byN[n], el;
+    if (p){
+      el = document.createElement('button'); el.className='slot';
+      el.innerHTML = '<div class="thumb"><img loading="lazy" src="'+window.pageImage(n)+'" alt="Page '+n+' — '+p.title+'"></div>'+
+        '<div class="meta"><small>PAGE '+String(n).padStart(2,'0')+'</small><div>'+p.title+'</div></div>';
+      (function(num){ el.addEventListener('click',function(){openReader(num)}); })(n);
+    } else {
+      el = document.createElement('div'); el.className='slot';
+      el.innerHTML = '<div class="soon"><b>'+String(n).padStart(2,'0')+'</b><span>Coming Soon</span></div>'+
+        '<div class="meta"><small>PAGE '+String(n).padStart(2,'0')+'</small><div>Coming soon</div></div>';
+    }
+    grid.appendChild(el);
+  }
+
+  var reader=document.getElementById('reader'), img=document.getElementById('readerImg'),
+      title=document.getElementById('readerTitle'), count=document.getElementById('readerCount'),
+      prev=document.getElementById('prevBtn'), next=document.getElementById('nextBtn'),
+      stage=document.getElementById('stage'), cur=1;
+  function show(n){
+    if(!byN[n]) return; cur=n;
+    img.src=window.pageImage(n); img.alt='Page '+n+' — '+byN[n].title;
+    title.textContent='Page '+String(n).padStart(2,'0')+' — '+byN[n].title;
+    count.textContent=n+' / '+latest;
+    prev.disabled = !byN[n-1]; next.disabled = !byN[n+1];
+    document.getElementById('tapPrev').style.display = byN[n-1] ? '' : 'none';
+    document.getElementById('tapNext').style.display = byN[n+1] ? '' : 'none';
+    stage.scrollTop=0;
+    if (location.hash !== '#page-'+n) history.replaceState(null,'','#page-'+n);
+  }
+  function openReader(n){ reader.classList.add('open'); document.body.style.overflow='hidden'; show(n); }
+  function closeReader(){ reader.classList.remove('open','zoomed'); document.body.style.overflow='';
+    history.replaceState(null,'',location.pathname+location.search); }
+  document.getElementById('startBtn').addEventListener('click',function(){openReader(pages[0].n)});
+  document.getElementById('latestBtn').addEventListener('click',function(){openReader(latest)});
+  document.getElementById('backBtn').addEventListener('click',closeReader);
+  prev.addEventListener('click',function(){show(cur-1)});
+  next.addEventListener('click',function(){show(cur+1)});
+  document.getElementById('tapPrev').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('tapNext').addEventListener('click',function(){show(cur+1)});
+  document.getElementById('zoomBtn').addEventListener('click',function(){reader.classList.toggle('zoomed')});
+  document.addEventListener('keydown',function(e){
+    if(!reader.classList.contains('open')) return;
+    if(e.key==='ArrowRight') show(cur+1);
+    else if(e.key==='ArrowLeft') show(cur-1);
+    else if(e.key==='Escape') closeReader();
+  });
+  var tx=null;
+  stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(tx===null||reader.classList.contains('zoomed')) return;
+    var dx=e.changedTouches[0].clientX-tx; tx=null;
+    if(dx<-50) show(cur+1); else if(dx>50) show(cur-1);
+  },{passive:true});
+  var m=location.hash.match(/^#page-(\d+)$/);
+  if(m && byN[+m[1]]) openReader(+m[1]);
+})();
+</script>
+</body>
+</html>

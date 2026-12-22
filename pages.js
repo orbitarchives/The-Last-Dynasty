@@ -1,0 +1,16 @@
+// THE LAST DYNASTY — Season 1 published pages.
+// To add a new page: drop pages/page-NN.jpg in the pages/ folder,
+// run `python3 make-web-images.py`, then add one line below.
+// Pages 01-05 are the creator's original pages, in his order.
+// Muse's generated pages start at page 06.
+window.TOTAL_PAGES = 80;
+window.PAGES = [
+  { n: 1, title: "The Silence Before the Storm" },
+  { n: 2, title: "The Mysterious Envelope" },
+  { n: 3, title: "The Seven of the Alliance" },
+  { n: 4, title: "The Buried History" },
+  { n: 5, title: "The Mexican Connection" },
+];
+window.pageImage = function (n) {
+  return "pages/page-" + String(n).padStart(2, "0") + ".svg";
+};
