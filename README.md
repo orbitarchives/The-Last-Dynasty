@@ -29,3 +29,21 @@ Pages 01–05 are the creator's original pages, in his order:
    Progress, library and reader update automatically from `pages.js`.
 
 Written & Designed by Srijon Ghosh.
+
+## Fonts
+
+Chosen by Srijon Ghosh: **Futura Medium** for display/headings,
+**Montserrat** for navigation, buttons and labels, and
+**SF Pro Display** for body text.
+
+Montserrat is embedded in `index.html` as Latin-subset woff2
+(Regular 400, Medium 500, SemiBold 600, Bold 700) under the
+SIL Open Font License 1.1 — Copyright 2024 The Montserrat.Git
+Project Authors (https://github.com/JulietaUla/Montserrat.git),
+https://openfontlicense.org
+
+Futura and SF Pro Display are proprietary fonts and are **not**
+embedded or redistributed in this repository. They are referenced
+by local family name only, so devices that already have them
+(iPhone/Mac) render the real fonts, with embedded Montserrat as
+the fallback for everyone else.
