@@ -25,8 +25,22 @@ Pages 01–05 are the creator's original pages, in his order:
 3. Add one line to the `PAGES` array in `pages.js`:
    `{ n: 6, title: "..." },`
 4. Push `index.html`, `pages.js`, `README.md`, `make-web-images.py`,
-   `assets/cover.svg` and `pages/page-*.svg` to `main` (root).
+   `assets/cover.svg`, `assets/emblem.svg`, `assets/emblem-small.svg`,
+   `assets/ring.svg`, `assets/emblem-mark.svg` and `pages/page-*.svg`
+   to `main` (root).
    Progress, library and reader update automatically from `pages.js`.
+
+## Emblem artwork
+
+Supplied by Srijon Ghosh (2026-12-22): the gold Scorpio 'm' emblem.
+Sources in `assets/`: `emblem.jpg` (emblem in its gold ring on black
+marble — site logo, hero, footer, favicon, og:image), `ring.jpg`
+(empty gold ring frame — rotating ornament behind the cover) and
+`emblem-mark.jpg` (bare gold 'm' on white — `make-web-images.py`
+converts the white to transparency for section dividers, coming-soon
+slots and the reader backdrop). Generated `.svg` versions
+(`emblem.svg` 600px, `emblem-small.svg` 192px, `ring.svg` 900px,
+`emblem-mark.svg` 400px transparent) are what the site loads.
 
 Written & Designed by Srijon Ghosh.
 
