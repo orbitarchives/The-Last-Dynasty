@@ -73,3 +73,19 @@ embedded or redistributed in this repository. They are referenced
 by local family name only, so devices that already have them
 (iPhone/Mac) render the real fonts, with embedded Montserrat as
 the fallback for everyone else.
+
+## Reads counter
+
+The hero and footer show a public reads count, powered by
+[Abacus](https://abacus.jasoncameron.dev) — a free counter service
+that needs no account or API key. Counter name:
+`orbitarchives-the-last-dynasty/reads`.
+
+What is sent: one simple request per browser session
+(`.../hit/...` the first time, `.../get/...` after that, guarded
+by `sessionStorage` so refreshes do not inflate the number).
+No cookies are set by this site, no personal data is collected,
+and there is no other tracking. The count is visits/reads, not
+verified unique people, and because the counter is public it
+could in principle be inflated by others. If the service is
+unreachable, the counter simply stays hidden.
