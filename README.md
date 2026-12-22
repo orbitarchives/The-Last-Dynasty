@@ -26,7 +26,9 @@ Pages 01–05 are the creator's original pages, in his order:
    `{ n: 6, title: "..." },`
 4. Push `index.html`, `pages.js`, `README.md`, `make-web-images.py`,
    `assets/cover.svg`, `assets/emblem.svg`, `assets/emblem-small.svg`,
-   `assets/ring.svg`, `assets/emblem-mark.svg` and `pages/page-*.svg`
+   `assets/ring.svg`, `assets/emblem-mark.svg`,
+   `assets/castillo-dragon.svg`, `assets/hidden-mark.svg`
+   and `pages/page-*.svg`
    to `main` (root).
    Progress, library and reader update automatically from `pages.js`.
 
@@ -41,6 +43,16 @@ converts the white to transparency for section dividers, coming-soon
 slots and the reader backdrop). Generated `.svg` versions
 (`emblem.svg` 600px, `emblem-small.svg` 192px, `ring.svg` 900px,
 `emblem-mark.svg` 400px transparent) are what the site loads.
+
+The Three Marks section (2026-12-22) adds two more supplied marks:
+`castillo-dragon.jpg` (gold dragon head on black — the Castillo
+mark; `castillo-dragon.svg` 640px, margin trimmed) and a third mark
+that stays unrevealed for now. Its clear source is kept outside this
+folder in the private project assets and must never be copied in or
+pushed; `make-web-images.py` writes only `hidden-mark.svg` (520px),
+a rendering with the blur and darkening baked into the pixels, so
+the mark stays veiled even when the asset is viewed directly.
+Only `.svg` files are ever pushed — never the `.jpg` sources.
 
 Written & Designed by Srijon Ghosh.
 
