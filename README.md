@@ -89,3 +89,15 @@ and there is no other tracking. The count is visits/reads, not
 verified unique people, and because the counter is public it
 could in principle be inflated by others. If the service is
 unreachable, the counter simply stays hidden.
+
+Instagram source split (added 2026-12-23): the bio links on
+@cotton.nebula and @orbit.archives carry `?src=ig-cotton` /
+`?src=ig-orbit`. Tagged arrivals also count once per session on
+`orbitarchives-the-last-dynasty/reads-instagram` (plus per-account
+`reads-ig-cotton` / `reads-ig-orbit`), and the hero/footer then
+show "👁 N READS · M FROM INSTAGRAM" once M is above zero. The
+`src` tag is removed from the address bar after counting, so
+shared/bookmarked links stay clean. Reads before 2026-12-23
+cannot be attributed to a source retroactively — the Instagram
+count starts from zero on that date. The tag identifies only
+which bio link was tapped; no personal data is sent.

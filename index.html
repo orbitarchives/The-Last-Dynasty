@@ -112,10 +112,13 @@
   .bar i{display:block;height:100%;width:0;border-radius:99px;
     background:linear-gradient(90deg,#8f6f35,var(--gold) 55%,var(--gold3));
     box-shadow:0 0 14px rgba(232,207,150,.75);transition:width 1.2s cubic-bezier(.22,1,.36,1)}
-  .reads{display:flex;align-items:baseline;gap:8px;margin-top:16px;
+  .reads{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:16px;
     font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.28em;
     text-transform:uppercase;color:var(--muted)}
   .reads[hidden]{display:none}
+  .reads-ig{display:inline-flex;align-items:baseline;gap:8px}
+  .reads-ig[hidden]{display:none}
+  .reads-dot{color:var(--gold)}
   .reads .eye{font-size:14px;letter-spacing:0;filter:sepia(1) saturate(2.2) hue-rotate(-12deg)}
   .reads b{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:.08em;color:var(--gold3)}
   footer .reads{justify-content:center;margin-top:14px}
@@ -382,7 +385,7 @@
         <div class="hp-head"><b id="progressText">5 of 80 pages</b>
         <span>New pages five at a time, every day</span></div>
         <div class="bar"><i id="progressBar"></i></div>
-        <div class="reads" id="readsHero" hidden><span class="eye" aria-hidden="true">👁</span><b class="reads-num">0</b><span>Reads</span></div>
+        <div class="reads" id="readsHero" hidden><span class="eye" aria-hidden="true">👁</span><b class="reads-num">0</b><span>Reads</span><span class="reads-ig" hidden><span class="reads-dot" aria-hidden="true">·</span><b class="reads-ig-num">0</b><span>From Instagram</span></span></div>
       </div>
     </div>
     <div class="cover-wrap">
@@ -511,7 +514,7 @@
     Written &amp; Designed by Srijon Ghosh<br>
     Seven families. One unfinished war.
     <div class="fine">New pages arrive five at a time, every day</div>
-    <div class="reads" id="readsFoot" hidden><span class="eye" aria-hidden="true">👁</span><b class="reads-num">0</b><span>Reads</span></div>
+    <div class="reads" id="readsFoot" hidden><span class="eye" aria-hidden="true">👁</span><b class="reads-num">0</b><span>Reads</span><span class="reads-ig" hidden><span class="reads-dot" aria-hidden="true">·</span><b class="reads-ig-num">0</b><span>From Instagram</span></span></div>
   </footer>
 </div>
 
@@ -702,39 +705,79 @@
     if (dx < -50) show(cur+1); else if (dx > 50) show(cur-1);
   }, { passive:true });
 
-  /* reads counter (Abacus, no key; once per browser session) */
+  /* reads counter (Abacus, no key; once per browser session).
+     Instagram arrivals carry ?src=ig-cotton / ig-orbit from the bio
+     links and also count once per session on a source counter. */
   (function(){
-    var counted = false;
-    try { counted = sessionStorage.getItem('tld-read-counted') === '1'; } catch(e) {}
-    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') +
-              '/orbitarchives-the-last-dynasty/reads';
-    var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
-    fetch(url, ctrl ? { signal: ctrl.signal } : {})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(d){
-        if (timer) clearTimeout(timer);
-        var n = parseInt(d && d.value, 10);
-        if (!isFinite(n) || n <= 0) return;
-        try { sessionStorage.setItem('tld-read-counted', '1'); } catch(e) {}
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        ['readsHero','readsFoot'].forEach(function(id){
-          var el = document.getElementById(id);
-          if (!el) return;
-          var num = el.querySelector('.reads-num');
-          el.hidden = false;
-          if (reduce || n < 2) { num.textContent = n.toLocaleString('en-IN'); return; }
-          var t0 = null;
-          function step(ts){
-            if (!t0) t0 = ts;
-            var k = Math.min(1, (ts - t0) / 900);
-            num.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString('en-IN');
-            if (k < 1) requestAnimationFrame(step);
+    function flag(k){ try { return sessionStorage.getItem(k) === '1'; } catch(e) { return false; } }
+    function setFlag(k){ try { sessionStorage.setItem(k, '1'); } catch(e) {} }
+    function fetchCount(action, key){
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
+      return fetch('https://abacus.jasoncameron.dev/' + action +
+                   '/orbitarchives-the-last-dynasty/' + key,
+                   ctrl ? { signal: ctrl.signal } : {})
+        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(d){
+          if (timer) clearTimeout(timer);
+          var n = parseInt(d && d.value, 10);
+          return isFinite(n) && n > 0 ? n : null;
+        })
+        .catch(function(){ if (timer) clearTimeout(timer); return null; });
+    }
+    var src = null;
+    try { src = new URLSearchParams(location.search).get('src'); } catch(e) {}
+    var igSrc = (src === 'ig-cotton' || src === 'ig-orbit' || src === 'instagram') ? src : null;
+    function cleanUrl(){
+      if (!src) return;
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('src');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch(e) {}
+    }
+    var totalP = fetchCount(flag('tld-read-counted') ? 'get' : 'hit', 'reads')
+      .then(function(n){ if (n) setFlag('tld-read-counted'); return n; });
+    var igP;
+    if (igSrc && !flag('tld-ig-counted')) {
+      igP = fetchCount('hit', 'reads-instagram')
+        .then(function(n){ if (n) setFlag('tld-ig-counted'); return n; });
+      if (igSrc !== 'instagram' && !flag('tld-ig-counted-' + igSrc)) {
+        fetchCount('hit', 'reads-' + igSrc)
+          .then(function(n){ if (n) setFlag('tld-ig-counted-' + igSrc); });
+      }
+      igP.then(cleanUrl, cleanUrl);
+    } else {
+      igP = fetchCount('get', 'reads-instagram');
+      cleanUrl();
+    }
+    Promise.all([totalP, igP]).then(function(vals){
+      var n = vals[0], ig = vals[1];
+      if (!n) return; /* total unavailable: stay hidden */
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ['readsHero','readsFoot'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (!el) return;
+        var num = el.querySelector('.reads-num');
+        el.hidden = false;
+        if (ig) {
+          var igEl = el.querySelector('.reads-ig');
+          if (igEl) {
+            igEl.querySelector('.reads-ig-num').textContent = ig.toLocaleString('en-IN');
+            igEl.hidden = false;
           }
-          requestAnimationFrame(step);
-        });
-      })
-      .catch(function(){ if (timer) clearTimeout(timer); /* stay hidden */ });
+        }
+        if (reduce || n < 2) { num.textContent = n.toLocaleString('en-IN'); return; }
+        var t0 = null;
+        function step(ts){
+          if (!t0) t0 = ts;
+          var k = Math.min(1, (ts - t0) / 900);
+          num.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString('en-IN');
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    });
   })();
   var m = location.hash.match(/^#page-(\d+)$/);
   if (m && byN[+m[1]]) openReader(+m[1]);
