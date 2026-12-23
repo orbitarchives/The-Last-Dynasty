@@ -10,6 +10,11 @@ window.PAGES = [
   { n: 3, title: "The Seven of the Alliance" },
   { n: 4, title: "The Buried History" },
   { n: 5, title: "The Mexican Connection" },
+  { n: 6, title: "The India File" },
+  { n: 7, title: "The Journalist's Question" },
+  { n: 8, title: "Madras Dosa House" },
+  { n: 9, title: "Ten Minutes" },
+  { n: 10, title: "One of Them" },
 ];
 window.pageImage = function (n) {
   return "pages/page-" + String(n).padStart(2, "0") + ".svg";
