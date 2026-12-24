@@ -15,6 +15,11 @@ window.PAGES = [
   { n: 8, title: "Madras Dosa House" },
   { n: 9, title: "Ten Minutes" },
   { n: 10, title: "One of Them" },
+  { n: 11, title: "The Other Aditya" },
+  { n: 12, title: "Two Separate Files" },
+  { n: 13, title: "Two Dates" },
+  { n: 14, title: "Simran's Album" },
+  { n: 15, title: "The Paint Is Wrong" },
 ];
 window.pageImage = function (n) {
   return "pages/page-" + String(n).padStart(2, "0") + ".svg";
