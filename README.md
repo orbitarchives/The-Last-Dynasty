@@ -91,7 +91,7 @@ could in principle be inflated by others. If the service is
 unreachable, the counter simply stays hidden.
 
 Instagram source split (added 2026-12-23): the bio links on
-@cotton.nebula and @orbit.archives carry `?src=ig-cotton` /
+@inkorbit.art and @orbit.archives carry `?src=ig-cotton` /
 `?src=ig-orbit`. Tagged arrivals also count once per session on
 `orbitarchives-the-last-dynasty/reads-instagram` (plus per-account
 `reads-ig-cotton` / `reads-ig-orbit`), and the hero/footer then
