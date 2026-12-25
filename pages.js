@@ -20,6 +20,16 @@ window.PAGES = [
   { n: 13, title: "Two Dates" },
   { n: 14, title: "Simran's Album" },
   { n: 15, title: "The Paint Is Wrong" },
+  { n: 16, title: "The Archive" },
+  { n: 17, title: "Six Negatives" },
+  { n: 18, title: "Another Name" },
+  { n: 19, title: "What He Came to Say" },
+  { n: 20, title: "No Proof" },
+  { n: 21, title: "The Carbon Copy" },
+  { n: 22, title: "Blue Ink" },
+  { n: 23, title: "The Message" },
+  { n: 24, title: "After the Attack" },
+  { n: 25, title: "Seven Envelopes" },
 ];
 window.pageImage = function (n) {
   return "pages/page-" + String(n).padStart(2, "0") + ".svg";
