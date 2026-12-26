@@ -30,6 +30,11 @@ window.PAGES = [
   { n: 23, title: "The Message" },
   { n: 24, title: "After the Attack" },
   { n: 25, title: "Seven Envelopes" },
+  { n: 26, title: "Where to Ask" },
+  { n: 27, title: "The Road to Gurugram" },
+  { n: 28, title: "Madras Dosa House" },
+  { n: 29, title: "Closing Time" },
+  { n: 30, title: "Seven Dosas" },
 ];
 window.pageImage = function (n) {
   return "pages/page-" + String(n).padStart(2, "0") + ".svg";
