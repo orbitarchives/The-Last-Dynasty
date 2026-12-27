@@ -35,6 +35,11 @@ window.PAGES = [
   { n: 28, title: "Madras Dosa House" },
   { n: 29, title: "Closing Time" },
   { n: 30, title: "Seven Dosas" },
+  { n: 31, title: "The Uncut Video" },
+  { n: 32, title: "What Was Cut" },
+  { n: 33, title: "The First Frame" },
+  { n: 34, title: "Two Questions" },
+  { n: 35, title: "Publish or Wait" },
 ];
 window.pageImage = function (n) {
   return "pages/page-" + String(n).padStart(2, "0") + ".svg";
