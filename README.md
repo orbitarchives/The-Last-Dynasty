@@ -7,7 +7,7 @@ attack, a duplicate truck number 17, and a journalist in Culiacán.
 
 Season 1 is 80 pages in three arcs — Arc I *The Envelope* (1–32),
 Arc II *The Leak* (33–56), Arc III *The Seventh Name* (57–80).
-New pages arrive five at a time, every day.
+Season 1 is complete — all 80 pages are live (2026-12-28).
 
 Pages 01–05 are the creator's original pages, in his order:
 01 The Silence Before the Storm · 02 The Mysterious Envelope ·
